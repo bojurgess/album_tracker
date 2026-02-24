@@ -1,13 +1,22 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "album-tracker",
-  "compatibility_date": "2026-02-24",
-  "compatibility_flags": ["nodejs_als"],
-  "main": ".svelte-kit/cloudflare/_worker.js",
-  "assets": {
-    "binding": "ASSETS",
-    "directory": ".svelte-kit/cloudflare",
-  },
-  "workers_dev": true,
-  "preview_urls": true,
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "album-tracker",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_als"],
+	"main": ".svelte-kit/cloudflare/_worker_scheduled.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "ALBUM_TRACKER_KV",
+			"id": "619fc9c998064d9dbf3bb13d9d45c524"
+		}
+	],
+	"triggers": {
+		"crons": ["58 * * * *"] // Run every 58 minutes (ensures token is always fresh)
+	},
+	"workers_dev": true,
+	"preview_urls": true
 }

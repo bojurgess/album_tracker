@@ -8,6 +8,8 @@ node_modules
 /.svelte-kit
 /build
 
+.cloudflare/dist
+
 # OS
 .DS_Store
 Thumbs.db
